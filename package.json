@@ -1,0 +1,25 @@
+{
+  "name": "ra3-schema-ts",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "generate": "xsd2zod bundle src/Schemas/CnC3Types.xsd --outFile tmp/CnC3Types.bundled.xsd && xsd2zod tmp/CnC3Types.bundled.xsd --outDir src/generated",
+    "prebuild": "npm run generate",
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "typescript": "^6.0.3",
+    "xsd2zod": "^1.0.1"
+  },
+  "dependencies": {
+    "zod": "^4.4.3",
+    "zod-to-json-schema": "^3.25.2"
+  }
+}
